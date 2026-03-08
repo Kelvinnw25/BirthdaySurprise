@@ -20,14 +20,12 @@ export default function BirthdayPage() {
     setMounted(true);
   }, []);
 
-// 1. LOGIC HUJAN CAPYBARA (True Centered & Balanced)
+  // 1. LOGIC HUJAN CAPYBARA (Rata Kiri-Tengah-Kanan)
   const renderFallingCapybaras = () => {
-    // FREKUENSI JATUH: Gw naikin jadi 60 biar makin padet!
     const capyCounts = 60; 
 
     return [...Array(capyCounts)].map((_, i) => {
-      // Range: 10vw sampe 90vw (Biar kirinya gak kosong, tapi tetep fokus tengah)
-      const randomX = 10 + (Math.random() * 80);
+      const randomX = Math.random() * 90 + 5; 
 
       return (
         <motion.div
@@ -36,27 +34,25 @@ export default function BirthdayPage() {
             opacity: 0,
             y: -200, 
             left: `${randomX}vw`, 
-            x: "-50%", // TRIK KUNCI: Biar gambarnya center di titik koordinatnya
             rotate: Math.random() * 360,
             scale: Math.random() * 0.4 + 0.6 
           }}
           animate={{ 
             opacity: [0, 1, 1, 0],
             y: (typeof window !== 'undefined' ? window.innerHeight : 1000) + 200,
-            rotate: Math.random() * 360 * 4,
+            rotate: Math.random() * 20 - 10, 
           }}
           transition={{ 
-            duration: Math.random() * 3 + 5, 
+            duration: Math.random() * 4 + 6, 
             delay: Math.random() * 15, 
             repeat: Infinity, 
             ease: "linear",
           }}
-          // Tambahin w-screen dan left-0 buat mastiin container-nya full layar
-          className="fixed top-0 left-0 w-screen h-screen z-50 pointer-events-none select-none"
+          className="fixed top-0 left-0 z-50 pointer-events-none select-none"
         >
           <Image 
             src="/capybara-removebg.png" 
-            alt="Capy Centered" 
+            alt="Capy Rain" 
             width={100} 
             height={100} 
             className="drop-shadow-lg object-contain" 
