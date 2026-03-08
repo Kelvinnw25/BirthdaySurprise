@@ -163,7 +163,7 @@ export default function BirthdayPage() {
                   <div className="relative w-full aspect-[4/5] overflow-hidden bg-gray-50">
                     <Image src={src} alt={`Memory ${index}`} fill className="object-cover" />
                   </div>
-                  <p className="mt-4 font-mono text-gray-400 text-xs uppercase tracking-widest">Captured Memory #{index + 1}</p>
+                  <p className="mt-4 font-mono text-gray-400 text-xs uppercase tracking-widest">Bebe Cantik #{index + 1}</p>
                 </motion.div>
               ))}
             </div>
